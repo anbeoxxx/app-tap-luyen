@@ -2,7 +2,9 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Tập luyện</title>
   <meta name="apple-mobile-web-app-title" content="Tập luyện">
   <meta name="theme-color" content="#650812">
@@ -18,6 +20,10 @@
     li { padding-left:.3em; margin-top:14px }
     li::marker, strong { color:#ffda72; font-weight:700 }
     a { margin:28px 0 32px; color:#300309; background:#ffda72; border-radius:2em; padding:.8em 2em; font:600 18px system-ui; text-decoration:none }
+    body.running { display:block; background:#220205; overflow:hidden }
+    .running > :not(iframe) { display:none }
+    iframe { display:block; border:0; width:100%; height:100vh; height:100dvh; box-sizing:border-box;
+      padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) }
   </style>
 </head>
 <body>
@@ -27,7 +33,7 @@
     <ol>
       <li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên hướng lên).</li>
       <li>Chọn <b>Thêm vào Màn hình chính</b>.</li>
-      <li>Nếu có công tắc “Mở dưới dạng ứng dụng web” / “Open as Web App”, hãy <strong>TẮT</strong>.</li>
+      <li>Nếu có công tắc “Mở dưới dạng ứng dụng web” / “Open as Web App”, hãy <strong>BẬT</strong>.</li>
       <li>Bấm <b>Thêm</b>.</li>
     </ol>
   </section>
@@ -37,7 +43,11 @@
       history.replaceState(null, '', location.pathname)
       document.getElementById('setup').hidden = false
     } else {
-      location.replace(document.getElementById('app').href)
+      document.body.classList.add('running')
+      const frame = document.createElement('iframe')
+      frame.title = 'Tập luyện'
+      frame.src = document.getElementById('app').href
+      document.body.append(frame)
     }
   </script>
 </body>

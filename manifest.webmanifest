@@ -3,7 +3,7 @@
   "short_name": "Tập luyện",
   "lang": "vi",
   "start_url": "./",
-  "display": "browser",
+  "display": "standalone",
   "theme_color": "#650812",
   "background_color": "#220205",
   "icons": [
